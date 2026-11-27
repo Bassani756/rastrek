@@ -1,0 +1,54 @@
+/* ===== Variáveis: altere cores e fontes aqui ===== */
+:root {
+  --color-primary: #ff7a00;
+  --color-primary-dark: #e06a00;
+  --color-text: #ffffff;
+  --color-overlay: rgba(8, 20, 40, 0.65);
+  --color-bg: #0a1424;
+  --color-navy: #12396b;   /* títulos das seções claras */
+  --color-navy-dark: #0f2747; /* fundo das seções escuras */
+  --color-muted: #4a5d78;  /* textos secundários */
+
+  --font-main: "Noto Sans", Arial, sans-serif;
+
+  --space-side: 1.25rem;
+  --radius-pill: 999px;
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+/* Quebra de linha: só entre palavras, preenchendo cada linha antes de ir para a de baixo */
+h1, h2, h3, p, a, span, small, li, button {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+p, li { text-wrap: pretty; }   /* evita palavra sozinha na última linha */
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+svg { display: block; }
+
+/* ===== Botão reutilizável ===== */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--color-primary-dark); transform: translateY(-2px); }

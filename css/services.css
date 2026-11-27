@@ -1,0 +1,78 @@
+/* ----- Carrossel de serviços (rolagem com encaixe) ----- */
+.services { margin-top: 2rem; min-width: 0; }
+
+.services__track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* respiro lateral para a sombra dos cards não ser cortada */
+  margin-inline: -0.5rem;
+  padding: 0.5rem 0.5rem 1.5rem;
+  scroll-padding-inline: 0.5rem;
+  scrollbar-width: none;
+}
+.services__track::-webkit-scrollbar { display: none; }
+
+.service-card {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 24px rgba(18, 57, 107, 0.1);
+}
+.service-card__number {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid #d5e0f0;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+.service-card__icon {
+  width: 5rem;
+  height: 5rem;
+  padding: 1.1rem;
+  margin: 0 auto 1.2rem;
+  color: var(--color-primary);
+  background: radial-gradient(circle, #ffe7d0, #fff 70%);
+  border-radius: 50%;
+}
+.service-card__title { text-wrap: balance; font-size: 1.5rem; color: var(--color-navy); margin-bottom: 0.7rem; }
+.service-card__text { color: var(--color-muted); margin-bottom: 1.5rem; flex: 1; }
+.service-card .btn { align-self: stretch; text-align: center; font-size: 1rem; padding: 0.9rem 1.5rem; box-shadow: 0 8px 18px rgba(255, 122, 0, 0.35); }
+
+/* ----- Setas e bolinhas ----- */
+.services__controls { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.services__arrow {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-navy);
+  font-size: 1.8rem;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(18, 57, 107, 0.15);
+}
+.services__dots { display: flex; gap: 0.4rem; }
+.services__dot { width: 0.6rem; height: 0.6rem; border-radius: var(--radius-pill); background: #c9d6e8; transition: width 0.3s, background 0.3s; }
+.services__dot.is-active { width: 2rem; background: var(--color-primary); }
+
+/* tablet: 2 cards */
+@media (min-width: 768px) {
+  .service-card { flex-basis: calc((100% - 1rem) / 2); }
+}
+/* desktop: 3 cards */
+@media (min-width: 1100px) {
+  .service-card { flex-basis: calc((100% - 2rem) / 3); }
+}

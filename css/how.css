@@ -1,0 +1,22 @@
+/* Seção "Como funciona?": passos numerados sobre fundo azul */
+.how { background: #0d3158; color: var(--color-text); text-align: left; }
+
+.how__title {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  padding-bottom: 0.4rem;
+  font-size: 1.8rem;
+  border-bottom: 3px solid var(--color-primary);   /* sublinhado do título */
+}
+
+.how__steps { list-style: none; display: grid; gap: 1.8rem 3rem; }
+.how__step { display: flex; gap: 0.8rem; align-items: flex-start; }
+.how__number { flex-shrink: 0; font-size: 2rem; font-weight: 800; line-height: 1; color: var(--color-primary); }
+.how__step p { color: #e3ebf7; }
+.how__phone { color: var(--color-primary); font-weight: 700; white-space: nowrap; }
+
+@media (min-width: 768px) {
+  .how__steps { grid-template-columns: repeat(2, 1fr); }
+  .how__step:last-child { grid-column: 1 / -1; }   /* 5º passo ocupa a linha toda */
+  .how__title { font-size: 2.4rem; }
+}

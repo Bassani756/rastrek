@@ -1,0 +1,86 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem var(--space-side);
+  transition: background 0.3s;
+}
+.header.is-scrolled { background: rgba(8, 20, 40, 0.95); }
+
+/* ----- Logo ----- */
+.logo { display: flex; align-items: center; gap: 0.5rem; color: var(--color-primary); }
+.logo__icon { width: 2.2rem; }
+.logo__text { display: flex; flex-direction: column; line-height: 1; color: var(--color-text); }
+.logo__text strong { font-size: 2rem; font-weight: 800; }
+.logo__text small { font-size: 0.6rem; }
+
+/* ----- Botão do menu (vira X quando aberto) ----- */
+.menu-toggle {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+.menu-toggle__bar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.3rem;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform 0.3s;
+}
+.menu-toggle__bar:nth-child(1) { transform: translate(-50%, -4px); }
+.menu-toggle__bar:nth-child(2) { transform: translate(-50%, 4px); }
+.menu-toggle.is-open .menu-toggle__bar:nth-child(1) { transform: translate(-50%, 0) rotate(45deg); }
+.menu-toggle.is-open .menu-toggle__bar:nth-child(2) { transform: translate(-50%, 0) rotate(-45deg); }
+
+/* ----- Menu mobile (tela cheia) ----- */
+.menu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: rgba(8, 20, 40, 0.96);
+  font-size: 1.5rem;
+  font-weight: 700;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 1;
+}
+.menu.is-open { opacity: 1; visibility: visible; }
+.menu a:hover { color: var(--color-primary); }
+
+/* ----- Desktop: menu horizontal ----- */
+@media (min-width: 900px) {
+  .header { padding: 1rem 4rem; }
+  .menu-toggle { display: none; }
+  .menu {
+    position: static;
+    flex-direction: row;
+    gap: 2rem;
+    background: none;
+    font-size: 1rem;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ----- Telas pequenas ----- */
+@media (max-width: 400px) {
+  .header { padding: 0.6rem 1rem; }
+  .logo__icon { width: 1.6rem; }
+  .logo__text strong { font-size: 1.5rem; }
+  .logo__text small { font-size: 0.5rem; }
+  .menu-toggle { width: 2.6rem; height: 2.6rem; border-radius: 0.7rem; }
+}

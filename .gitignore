@@ -1,0 +1,27 @@
+# Dependências (caso passe a usar npm)
+node_modules/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Builds
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Arquivos temporários
+*.tmp
+*.bak

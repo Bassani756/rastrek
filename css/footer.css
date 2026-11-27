@@ -1,0 +1,10 @@
+.footer { background: #07101f; color: #b8c4d8; padding: 2.5rem var(--space-side) 1.5rem; font-size: 0.95rem; }
+.footer__grid { display: grid; gap: 1.5rem; }
+.footer__brand { display: block; color: var(--color-text); font-size: 1.6rem; margin-bottom: 0.3rem; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.footer__links a:hover { color: var(--color-primary); }
+.footer__copy { text-align: center; margin-top: 2rem; font-size: 0.8rem; }
+
+@media (min-width: 768px) {
+  .footer__grid { grid-template-columns: 1fr auto; align-items: center; }
+}

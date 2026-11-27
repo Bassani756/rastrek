@@ -1,0 +1,35 @@
+/* Estrutura comum das seções abaixo do hero */
+.section { overflow-x: clip; padding: 3.5rem var(--space-side); text-align: center; }
+.container { width: 100%; max-width: 1180px; margin-inline: auto; }  /* largura máxima do conteúdo */
+
+.section--light { background: #ffffff; color: var(--color-navy); }
+.section--soft  { background: #f1f6fd; color: var(--color-navy); }
+.section--cta   { background: var(--color-navy); color: var(--color-text); }
+
+.section__eyebrow {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.section__title { font-size: 1.9rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+.section__subtitle { font-size: 1.4rem; margin: 2.5rem 0 0.8rem; }
+.section__text { color: var(--color-muted); margin-bottom: 1rem; }
+.section--cta .section__text { color: #d5dff0; margin-bottom: 1.6rem; }
+
+/* Cards simples */
+.cards-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+.info-card { background: #f1f6fd; border-radius: 1rem; padding: 1.4rem; }
+.info-card h3 { margin-bottom: 0.3rem; }
+.info-card p { color: var(--color-muted); }
+
+@media (min-width: 768px) {
+  .section { padding: 5rem 4rem; }
+  .section__title { font-size: 2.6rem; }
+  .cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Ícone dos cards de plataforma */
+.info-card__icon { width: 3.5rem; height: 3.5rem; margin: 0 auto 0.8rem; color: var(--color-primary); }

@@ -1,0 +1,74 @@
+/* Perguntas frequentes: acordeão feito com <details> (sem JavaScript) */
+.faq { background: #eef2f8; color: var(--color-navy); }
+
+.faq__badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.5rem;
+  background: #dfe6f2;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.faq__title {
+  max-width: 48rem;
+  margin: 0 auto 1rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.faq__title em { color: var(--color-primary); }
+.faq__text { color: var(--color-muted); margin-bottom: 2.5rem; }
+.faq__text a { color: var(--color-primary); text-decoration: underline; }
+
+/* ----- Lista ----- */
+.faq__list { display: grid; gap: 0.8rem; align-items: start; text-align: left; }
+.faq__item { background: #fff; border-radius: 0.6rem; box-shadow: 0 2px 8px rgba(18, 57, 107, 0.06); }
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.faq__question::-webkit-details-marker { display: none; }
+
+/* Botão "+" que vira "×" quando aberto */
+.faq__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transition: transform 0.3s;
+}
+.faq__icon::before, .faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.7rem;
+  height: 2px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+.faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq__item[open] .faq__icon { transform: rotate(45deg); }
+
+.faq__answer { padding: 0 1.2rem 1.2rem; font-size: 0.9rem; color: var(--color-muted); }
+
+@media (min-width: 768px) {
+  .faq__title { font-size: 2.6rem; }
+  .faq__list { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
